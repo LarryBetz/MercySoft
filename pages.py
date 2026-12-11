@@ -1,8 +1,8 @@
 """Page content for both sites. Only facts Larry has confirmed belong here."""
 
 # Paste the Zoho Form's public link (Share > Embed > iframe src) for each site.
-ZOHO_FORM_COM = ""
-ZOHO_FORM_ORG = ""
+ZOHO_FORM_COM = "https://forms.zohopublic.com/lbetz1/form/MercySoftcomContact/formperma/HysjV4qXRguoCLJGEaeeuBKpw8GlHWN2DKVdeI4W4KM"
+ZOHO_FORM_ORG = "https://forms.zohopublic.com/lbetz1/form/MercySoftorgContact/formperma/6vNef8BOygC0tKX6ATFFUpSYpUMWBVTe6dWFDQuDVpk"
 LINKEDIN_URL = ""  # optional; shown on About when set
 
 ICON = {
@@ -21,7 +21,8 @@ def cards(items):
 
 def contact_block(form_url, title):
     if form_url:
-        return f'<iframe class="form-frame" src="{form_url}" title="{title}" loading="lazy"></iframe>'
+        return (f'<iframe class="form-frame" src="{form_url}" title="{title}" aria-label="{title}" loading="lazy"></iframe>'
+                f'<p class="form-fallback">Form not loading? <a href="{form_url}" target="_blank" rel="noopener">Open the contact form in a new tab</a>.</p>')
     return ('<div class="form-pending"><p><strong>Contact form coming soon.</strong> '
             'The Zoho form will appear here once it is published.</p></div>')
 
