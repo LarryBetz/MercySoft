@@ -20,11 +20,34 @@ def cards(items):
 
 
 def contact_block(form_url, title):
-    if form_url:
-        return (f'<iframe class="form-frame" src="{form_url}" title="{title}" aria-label="{title}" loading="lazy"></iframe>'
-                f'<p class="form-fallback">Form not loading? <a href="{form_url}" target="_blank" rel="noopener">Open the contact form in a new tab</a>.</p>')
-    return ('<div class="form-pending"><p><strong>Contact form coming soon.</strong> '
-            'The Zoho form will appear here once it is published.</p></div>')
+    """Zoho Forms JavaScript embed: auto-resizing iframe (same behavior as Zoho's
+    generated snippet, minus UTM tracking which needs Zoho's tracking script)."""
+    if not form_url:
+        return ('<div class="form-pending"><p><strong>Contact form coming soon.</strong> '
+                'The Zoho form will appear here once it is published.</p></div>')
+    perma = form_url.rstrip("/").rsplit("/", 1)[-1]
+    return f"""<div id="zf_div_{perma}" class="form-embed"></div>
+<noscript><iframe class="form-frame" src="{form_url}" title="{title}"></iframe></noscript>
+<p class="form-fallback">Form not loading? <a href="{form_url}" target="_blank" rel="noopener">Open the contact form in a new tab</a>.</p>
+<script>
+(function () {{
+  var perma = "{perma}", src = "{form_url}?zf_rszfm=1";
+  try {{ src += "&referrername=" + encodeURIComponent(window.location.href.split("?")[0]); }} catch (e) {{}}
+  var f = document.createElement("iframe");
+  f.src = src; f.title = "{title}"; f.setAttribute("aria-label", "{title}");
+  f.className = "form-frame"; f.style.transition = "height 0.5s ease";
+  document.getElementById("zf_div_" + perma).appendChild(f);
+  window.addEventListener("message", function (ev) {{
+    if (ev.origin.indexOf("zohopublic.com") === -1 || typeof ev.data !== "string") return;
+    var d = ev.data.split("|");
+    if ((d.length === 2 || d.length === 3) && d[0] === perma) {{
+      var h = (parseInt(d[1], 10) + 15) + "px";
+      if (d.length === 3) {{ f.scrollIntoView(); setTimeout(function () {{ f.style.height = h; }}, 500); }}
+      else {{ f.style.height = h; }}
+    }}
+  }}, false);
+}})();
+</script>"""
 
 
 def about_body(audience_line):
