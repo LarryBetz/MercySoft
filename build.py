@@ -91,7 +91,7 @@ def script_hashes(html_files):
     """sha256 hashes of every executable inline <script> (JSON-LD is data, not executed)."""
     hashes = set()
     for f in html_files:
-        for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", f.read_text(encoding="utf-8"), re.S):
+        for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", f.read_bytes().decode("utf-8"), re.S):
             if "application/ld+json" in attrs or "src=" in attrs:
                 continue
             hashes.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
@@ -139,7 +139,7 @@ def build():
         for page in site["pages"]:
             target = out / "404.html" if page["path"] == "/404" else out / page["path"].strip("/") / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(page_html(site, page), encoding="utf-8")
+            target.write_bytes(page_html(site, page).encode("utf-8"))  # LF on every OS so CSP hashes match
             pages.append(target)
         urls = "".join(f"<url><loc>{site['url']}{p['path']}</loc></url>" for p in site["pages"] if p["path"] != "/404")
         (out / "sitemap.xml").write_text(
