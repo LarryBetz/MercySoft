@@ -22,9 +22,14 @@ SPECULATION_RULES = json.dumps({
 })
 
 
-def picture(name, alt, w, h, attrs=""):
-    """Logo as <picture> with AVIF/WebP and PNG fallback (Modern Web Guidance: modern formats)."""
-    return (f'<picture><source srcset="/{name}.avif" type="image/avif">'
+def picture(name, alt, w, h, attrs="", dark=None):
+    """Logo as <picture> with AVIF/WebP and PNG fallback (Modern Web Guidance: modern formats).
+    `dark` names a variant used when the visitor prefers a dark color scheme."""
+    dark_src = ""
+    if dark:
+        dark_src = (f'<source srcset="/{dark}.avif" type="image/avif" media="(prefers-color-scheme: dark)">'
+                    f'<source srcset="/{dark}.webp" type="image/webp" media="(prefers-color-scheme: dark)">')
+    return (f'<picture>{dark_src}<source srcset="/{name}.avif" type="image/avif">'
             f'<source srcset="/{name}.webp" type="image/webp">'
             f'<img src="/{name}.png" alt="{alt}" width="{w}" height="{h}"{attrs}></picture>')
 
@@ -53,7 +58,9 @@ def page_html(site, page):
 <meta property="og:description" content="{page["description"]}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{site["url"]}/logo.png">
-<meta name="theme-color" content="#367299">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/styles.css">
@@ -64,7 +71,7 @@ def page_html(site, page):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
  <div class="wrap">
-  <a class="brand" href="/">{picture("logo", site["logo_alt"], lw, lh, ' fetchpriority="high"')}</a>
+  <a class="brand" href="/">{picture("logo", site["logo_alt"], lw, lh, dark="logo-white")}</a>
   <nav class="nav" aria-label="Main">
    <button class="nav-toggle" type="button" popovertarget="site-menu" aria-controls="site-menu">Menu</button>
    <ul id="site-menu" class="site-menu" popover>{links}<li><a class="btn small" href="/contact/"{contact_current}>Contact</a></li></ul>

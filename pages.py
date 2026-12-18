@@ -54,7 +54,7 @@ def about_body(audience_line):
     li = f'<p><a href="{LINKEDIN_URL}" rel="noopener">Connect on LinkedIn</a></p>' if LINKEDIN_URL else ""
     return f"""
 <section><div class="wrap about">
- <div class="portrait" aria-hidden="true"></div>
+ <picture class="portrait"><source srcset="/headshot.avif" type="image/avif"><source srcset="/headshot.webp" type="image/webp"><img src="/headshot.jpg" alt="Larry Betz" width="480" height="480" fetchpriority="high"></picture>
  <div>
   <h1>About Larry Betz</h1>
   <p>Larry Betz founded MercySoft to help organizations get more from their people, processes and technology. Over more than 25 years he has worked as a business consultant and leadership coach, led his own consulting firm, Gateway Solutions, and retired after a career at Microsoft.</p>
