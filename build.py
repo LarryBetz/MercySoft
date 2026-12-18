@@ -101,11 +101,12 @@ def script_hashes(html_files):
 def headers_file(hashes):
     csp = "; ".join([
         "default-src 'self'",
-        f"script-src 'self' {hashes}",
+        # Cloudflare Web Analytics (cookieless) beacon is injected by Pages.
+        f"script-src 'self' {hashes} https://static.cloudflareinsights.com",
         "style-src 'self'",
         "img-src 'self' data:",
         "frame-src https://forms.zohopublic.com",
-        "connect-src 'self'",
+        "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'none'",
