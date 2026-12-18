@@ -35,10 +35,10 @@ def contact_block(form_url, title):
   try {{ src += "&referrername=" + encodeURIComponent(window.location.href.split("?")[0]); }} catch (e) {{}}
   var f = document.createElement("iframe");
   f.src = src; f.title = "{title}"; f.setAttribute("aria-label", "{title}");
-  f.className = "form-frame"; f.style.transition = "height 0.5s ease";
+  f.className = "form-frame";
   document.getElementById("zf_div_" + perma).appendChild(f);
   window.addEventListener("message", function (ev) {{
-    if (ev.origin.indexOf("zohopublic.com") === -1 || typeof ev.data !== "string") return;
+    if (ev.origin !== "https://forms.zohopublic.com" || typeof ev.data !== "string") return;
     var d = ev.data.split("|");
     if ((d.length === 2 || d.length === 3) && d[0] === perma) {{
       var h = (parseInt(d[1], 10) + 15) + "px";
@@ -54,9 +54,9 @@ def about_body(audience_line):
     li = f'<p><a href="{LINKEDIN_URL}" rel="noopener">Connect on LinkedIn</a></p>' if LINKEDIN_URL else ""
     return f"""
 <section><div class="wrap about">
- <div class="portrait" role="img" aria-label="MercySoft"></div>
+ <div class="portrait" aria-hidden="true"></div>
  <div>
-  <h2>About Larry Betz</h2>
+  <h1>About Larry Betz</h1>
   <p>Larry Betz founded MercySoft to help organizations get more from their people, processes and technology. Over more than 25 years he has worked as a business consultant and leadership coach, led his own consulting firm, Gateway Solutions, and retired after a career at Microsoft.</p>
   <p>Today his focus is practical AI: helping leaders decide where it fits, deploying it safely alongside the systems they already rely on, and training teams to use it with confidence. {audience_line}</p>
   <ul class="facts">
@@ -194,7 +194,7 @@ ORG_HOME = f"""
 </div></section>"""
 
 NOT_FOUND = """
-<section><div class="wrap"><h2>Page not found</h2><p>That page has moved or no longer exists.</p><p><a class="btn" href="/">Go to the home page</a></p></div></section>"""
+<section><div class="wrap"><h1>Page not found</h1><p>That page has moved or no longer exists.</p><p><a class="btn" href="/">Go to the home page</a></p></div></section>"""
 
 ORG_ID = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "MercySoft Non-Profit Consulting",
           "url": "https://mercysoft.org", "logo": "https://mercysoft.org/logo.png",
@@ -213,7 +213,7 @@ SITES = {
         "nav": [("Services", "/#services"), ("Work", "/#work"), ("About", "/about/")],
         "footer_blurb": "Business process consulting, AI deployment and training, and leadership coaching for growing businesses.",
         "sister_label": "Nonprofits", "sister_url": "https://mercysoft.org", "sister_text": "Reduced-cost consulting for nonprofits",
-        "jsonld": COM_ID, "redirects": {"/contactus": "/contact/"},
+        "jsonld": COM_ID, "logo_size": (440, 90), "redirects": {"/contactus": "/contact/"},
         "pages": [
             {"path": "/", "title": "MercySoft | Business Process & AI Consulting",
              "description": "Business process consulting, AI deployment and training, and leadership coaching for growing businesses, backed by 25+ years of experience.",
@@ -223,7 +223,7 @@ SITES = {
              "body": about_body("MercySoft also serves nonprofits at a reduced cost through <a href=\"https://mercysoft.org\">mercysoft.org</a>.")},
             {"path": "/contact/", "title": "Contact | MercySoft",
              "description": "Contact MercySoft about business process consulting, AI deployment and training, or leadership coaching.",
-             "body": f'<section><div class="wrap"><h2>Contact MercySoft</h2><p class="section-intro">Tell me about your business and what you would like to improve. I will follow up to set up a conversation.</p>{contact_block(ZOHO_FORM_COM, "MercySoft contact form")}</div></section>'},
+             "body": f'<section><div class="wrap"><h1>Contact MercySoft</h1><p class="section-intro">Tell me about your business and what you would like to improve. I will follow up to set up a conversation.</p>{contact_block(ZOHO_FORM_COM, "MercySoft contact form")}</div></section>'},
             {"path": "/404", "title": "Page not found | MercySoft", "description": "Page not found.", "body": NOT_FOUND},
         ],
     },
@@ -233,7 +233,7 @@ SITES = {
         "nav": [("How we help", "/#services"), ("About", "/about/")],
         "footer_blurb": "Business process, AI and leadership consulting for nonprofit organizations, at a dramatically reduced cost.",
         "sister_label": "Businesses", "sister_url": "https://mercysoft.com", "sister_text": "MercySoft Business Consulting",
-        "jsonld": ORG_ID, "redirects": {"/mission": "/about/"},
+        "jsonld": ORG_ID, "logo_size": (440, 88), "redirects": {"/mission": "/about/"},
         "pages": [
             {"path": "/", "title": "MercySoft | Consulting for Nonprofits",
              "description": "Business process, AI and leadership consulting for nonprofit organizations at a dramatically reduced cost.",
@@ -243,7 +243,7 @@ SITES = {
              "body": about_body("Through mercysoft.org he offers that same experience to nonprofit organizations at a dramatically reduced cost.")},
             {"path": "/contact/", "title": "Contact | MercySoft Non-Profit Consulting",
              "description": "Contact MercySoft about reduced-cost consulting for your nonprofit organization.",
-             "body": f'<section><div class="wrap"><h2>Contact us</h2><p class="section-intro">Tell us about your organization, who you serve and what you would like to improve. We will follow up.</p>{contact_block(ZOHO_FORM_ORG, "MercySoft nonprofit contact form")}</div></section>'},
+             "body": f'<section><div class="wrap"><h1>Contact us</h1><p class="section-intro">Tell us about your organization, who you serve and what you would like to improve. We will follow up.</p>{contact_block(ZOHO_FORM_ORG, "MercySoft nonprofit contact form")}</div></section>'},
             {"path": "/404", "title": "Page not found | MercySoft", "description": "Page not found.", "body": NOT_FOUND},
         ],
     },
