@@ -259,6 +259,9 @@ def terms_body(site_name):
  <h2>Limitation of liability</h2>
  <p>To the extent the law allows, MercySoft, LLC is not liable for any loss arising from your use of this website.</p>
 
+ <h2>Governing law</h2>
+ <p>These terms are governed by the laws of the State of Washington, United States, without regard to its conflict-of-law rules.</p>
+
  <h2>Privacy</h2>
  <p>Our <a href="/privacy/">Privacy Policy</a> explains how we handle information you send us.</p>
 
