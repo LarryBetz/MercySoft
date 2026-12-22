@@ -196,6 +196,80 @@ ORG_HOME = f"""
 NOT_FOUND = """
 <section><div class="wrap"><h1>Page not found</h1><p>That page has moved or no longer exists.</p><p><a class="btn" href="/">Go to the home page</a></p></div></section>"""
 
+
+EFFECTIVE = "December 22, 2026"
+
+
+def privacy_body(site_name, form_fields):
+    return f"""
+<section><div class="wrap prose">
+ <h1>Privacy Policy</h1>
+ <p>Effective {EFFECTIVE}. This policy explains what {site_name} (operated by MercySoft, LLC) collects through this website, why, and the choices you have.</p>
+
+ <h2>What we collect</h2>
+ <ul>
+  <li><strong>Contact form.</strong> When you send the form we receive {form_fields}, and your message. You choose what to send.</li>
+  <li><strong>Basic visit statistics.</strong> We use Cloudflare Web Analytics to count page views. It does not use cookies, does not build a profile of you, and does not track you across other sites.</li>
+  <li><strong>Server and security logs.</strong> Our host, Cloudflare, processes technical data such as your IP address and browser type to deliver the site and protect it from attacks.</li>
+ </ul>
+ <p>We do not ask for payment details, government ID numbers or health information, and we do not knowingly collect information from children under 13.</p>
+
+ <h2>How we use it</h2>
+ <p>We use what you send through the form only to reply to your inquiry and, if we work together, to manage that engagement. We do not sell or rent your information, we do not share it for advertising, and we do not add you to a mailing list.</p>
+
+ <h2>Who processes it for us</h2>
+ <ul>
+  <li><a href="https://www.zoho.com/privacy.html">Zoho</a> hosts the contact form, its spam check and the email we use to reply.</li>
+  <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> hosts this website and provides the visit statistics.</li>
+ </ul>
+ <p>These providers handle data on our behalf under their own privacy and security terms. We may also disclose information if the law requires it.</p>
+
+ <h2 id="cookies">Cookies</h2>
+ <p>This website does not set cookies of its own and uses no advertising or tracking cookies. The contact form, provided by Zoho, sets a technical cookie that routes your submission to the right server and helps block spam. That cookie is needed for the form to work, so there is no cookie banner.</p>
+
+ <h2>How long we keep it</h2>
+ <p>We keep form messages for as long as needed to respond and for our normal business records, then delete them.</p>
+
+ <h2>Your choices</h2>
+ <p>You can ask to see, correct or delete the information you sent us. Use the <a href="/contact/">contact form</a> and say what you would like us to do. We will respond within 30 days.</p>
+
+ <h2>Changes</h2>
+ <p>If this policy changes, we will post the new version here with a new effective date.</p>
+</div></section>"""
+
+
+def terms_body(site_name):
+    return f"""
+<section><div class="wrap prose">
+ <h1>Terms of Use</h1>
+ <p>Effective {EFFECTIVE}. These terms apply to your use of this website, operated by MercySoft, LLC as {site_name}. By using the site you agree to them.</p>
+
+ <h2>Information only</h2>
+ <p>The content on this site is general information about our services. It is not professional, legal or financial advice for your situation. Consulting work is provided only under a separate written agreement.</p>
+
+ <h2>Our content</h2>
+ <p>The text, logos and images on this site belong to MercySoft, LLC. You may share links to the site, but please do not copy or reuse its content without permission.</p>
+
+ <h2>Links to other sites</h2>
+ <p>We link to other websites for convenience. We are not responsible for their content or privacy practices.</p>
+
+ <h2>No warranty</h2>
+ <p>We work to keep the site accurate and available, but it is provided "as is", without warranties of any kind.</p>
+
+ <h2>Limitation of liability</h2>
+ <p>To the extent the law allows, MercySoft, LLC is not liable for any loss arising from your use of this website.</p>
+
+ <h2>Privacy</h2>
+ <p>Our <a href="/privacy/">Privacy Policy</a> explains how we handle information you send us.</p>
+
+ <h2>Changes and questions</h2>
+ <p>We may update these terms and will post changes here with a new effective date. Questions are welcome through our <a href="/contact/">contact form</a>.</p>
+</div></section>"""
+
+
+FORM_NOTICE = ('<p class="form-notice">We use what you send only to reply to your inquiry. We never sell it or add you to a mailing list. '
+               'See our <a href="/privacy/">Privacy Policy</a>.</p>')
+
 ORG_ID = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "MercySoft Non-Profit Consulting",
           "url": "https://mercysoft.org", "logo": "https://mercysoft.org/logo.png",
           "parentOrganization": {"@type": "Organization", "name": "MercySoft, LLC", "url": "https://mercysoft.com"},
@@ -223,7 +297,10 @@ SITES = {
              "body": about_body("MercySoft also serves nonprofits at a reduced cost through <a href=\"https://mercysoft.org\">mercysoft.org</a>.")},
             {"path": "/contact/", "title": "Contact | MercySoft",
              "description": "Contact MercySoft about business process consulting, AI deployment and training, or leadership coaching.",
-             "body": f'<section><div class="wrap"><h1>Contact MercySoft</h1><p class="section-intro">Tell me about your business and what you would like to improve. I will follow up to set up a conversation.</p>{contact_block(ZOHO_FORM_COM, "MercySoft contact form")}</div></section>'},
+             "body": f'<section><div class="wrap"><h1>Contact MercySoft</h1><p class="section-intro">Tell me about your business and what you would like to improve. I will follow up to set up a conversation.</p>{FORM_NOTICE}{contact_block(ZOHO_FORM_COM, "MercySoft contact form")}</div></section>'},
+            {"path": "/privacy/", "title": "Privacy Policy | MercySoft", "description": "How MercySoft handles information sent through this website.",
+             "body": privacy_body("MercySoft", "your name, company, phone number, email address")},
+            {"path": "/terms/", "title": "Terms of Use | MercySoft", "description": "Terms of use for the MercySoft website.", "body": terms_body("MercySoft")},
             {"path": "/404", "title": "Page not found | MercySoft", "description": "Page not found.", "body": NOT_FOUND},
         ],
     },
@@ -243,7 +320,10 @@ SITES = {
              "body": about_body("Through mercysoft.org he offers that same experience to nonprofit organizations at a dramatically reduced cost.")},
             {"path": "/contact/", "title": "Contact | MercySoft Non-Profit Consulting",
              "description": "Contact MercySoft about reduced-cost consulting for your nonprofit organization.",
-             "body": f'<section><div class="wrap"><h1>Contact us</h1><p class="section-intro">Tell us about your organization, who you serve and what you would like to improve. We will follow up.</p>{contact_block(ZOHO_FORM_ORG, "MercySoft nonprofit contact form")}</div></section>'},
+             "body": f'<section><div class="wrap"><h1>Contact us</h1><p class="section-intro">Tell us about your organization, who you serve and what you would like to improve. We will follow up.</p>{FORM_NOTICE}{contact_block(ZOHO_FORM_ORG, "MercySoft nonprofit contact form")}</div></section>'},
+            {"path": "/privacy/", "title": "Privacy Policy | MercySoft", "description": "How MercySoft handles information sent through this website.",
+             "body": privacy_body("MercySoft Non-Profit Consulting", "your name, organization, phone number, email address, organization type")},
+            {"path": "/terms/", "title": "Terms of Use | MercySoft", "description": "Terms of use for the MercySoft website.", "body": terms_body("MercySoft Non-Profit Consulting")},
             {"path": "/404", "title": "Page not found | MercySoft", "description": "Page not found.", "body": NOT_FOUND},
         ],
     },

@@ -162,3 +162,7 @@ blockquote { margin: 0; padding: 1.5rem; border-left: 4px solid var(--brand-ligh
 .site-footer h2 { color: #fff; font-size: 1rem; margin: 0 0 .5rem; }
 .site-footer .legal { grid-column: 1 / -1; border-top: 1px solid #2a3b47; padding-top: 1.25rem; font-size: .85rem; }
 @media (max-width: 47.99rem) { .site-footer .wrap { grid-template-columns: 1fr; } }
+.prose { max-width: 46rem; }
+.prose h2 { margin-top: 2rem; }
+.form-notice { font-size: .95rem; color: var(--muted); margin-bottom: 1rem; }
+.site-footer .legal a { margin-left: 1rem; }

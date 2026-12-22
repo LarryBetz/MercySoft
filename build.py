@@ -86,7 +86,7 @@ def page_html(site, page):
   <div>{picture("logo-white", "", lw, lh, ' loading="lazy"')}<p>{site["footer_blurb"]}</p></div>
   <nav aria-label="Footer"><h2>Pages</h2><ul>{links}<li><a href="/contact/">Contact</a></li></ul></nav>
   <div><h2>{site["sister_label"]}</h2><ul><li><a href="{site["sister_url"]}">{site["sister_text"]}</a></li></ul></div>
-  <p class="legal">&copy; {YEAR} MercySoft, LLC. All rights reserved.</p>
+  <p class="legal">&copy; {YEAR} MercySoft, LLC. All rights reserved. <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
  </div>
 </footer>
 </body>
